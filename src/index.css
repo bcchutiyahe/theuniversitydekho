@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 50% 23%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 23%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 23%;
+
+    --primary: 44 100% 50%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 28 88% 67%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 213 30% 95%;
+    --muted-foreground: 213 20% 46%;
+
+    --accent: 28 88% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 25% 88%;
+    --input: 213 25% 88%;
+    --ring: 44 100% 50%;
+
+    --radius: 0.75rem;
+
+    --navy: 184 53% 36%;
+    --navy-dark: 184 60% 26%;
+    --navy-light: 184 45% 46%;
+    --orange: 28 88% 67%;
+    --orange-light: 28 90% 75%;
+    --gold: 43 80% 55%;
+    --green-whatsapp: 142 70% 40%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[hsl(var(--navy))] to-[hsl(var(--navy-light))];
+  }
+
+  .bg-navy-gradient {
+    background: linear-gradient(135deg, hsl(var(--navy-dark)), hsl(var(--navy)), hsl(var(--navy-light)));
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .card-shadow {
+    box-shadow: 0 4px 20px -4px hsl(var(--navy) / 0.1);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1;
+    &:hover {
+      box-shadow: 0 8px 30px -6px hsl(var(--navy) / 0.15);
+    }
+  }
+}
